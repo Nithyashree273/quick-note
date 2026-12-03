@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Note</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">✎</span>
+        <div>
+          <h1>Quick Note</h1>
+          <p class="subtitle">Capture a thought and keep it handy.</p>
+        </div>
+      </div>
+      <span id="notes-count" class="notes-count" aria-live="polite">0 notes</span>
+    </header>
+
+    <!-- Composer Form: submits via fetch() POST /api/notes without reloading -->
+    <section class="composer-card" aria-label="Create a note">
+      <form id="note-form" novalidate>
+        <label for="note-input" class="sr-only">Write your note</label>
+        <textarea
+          id="note-input"
+          name="content"
+          rows="4"
+          placeholder="Write a quick note..."
+          required
+        ></textarea>
+
+        <div class="composer-footer">
+          <span class="hint">Tip: Press Ctrl + Enter to save</span>
+          <button id="save-btn" type="submit" class="btn-primary">Save Note</button>
+        </div>
+      </form>
+
+      <!-- Visible error banner for validation or network/API errors -->
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <span id="error-message"></span>
+        <button id="dismiss-error" type="button" class="error-dismiss" aria-label="Dismiss error">&times;</button>
+      </div>
+    </section>
+
+    <!-- Notes List Section: populated dynamically from GET /api/notes -->
+    <section class="notes-section" aria-label="Saved notes">
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No notes yet</p>
+        <p class="empty-subtitle">Write your first note above and click <strong>Save Note</strong>.</p>
+      </div>
+
+      <div id="notes-list" class="notes-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
